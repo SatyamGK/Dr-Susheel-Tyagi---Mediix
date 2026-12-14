@@ -21,7 +21,7 @@ export function BookingProvider({ children }: { children: React.ReactNode }) {
       {children}
       {o && (
         <div className="modal-bg" onClick={() => setO(false)}>
-          <div className="modal" data-lenis-prevent="" data-lenis-prevent-touch="" data-lenis-prevent-wheel="" role="dialog" aria-modal="true" aria-label="Book an appointment" data-lenis-prevent onClick={e => e.stopPropagation()}>
+          <div className="modal" data-lenis-prevent="" data-lenis-prevent-touch="" data-lenis-prevent-wheel="" role="dialog" aria-modal="true" aria-label="Book an appointment" onClick={e => e.stopPropagation()}>
             <button className="x" aria-label="Close" onClick={() => setO(false)}><Icon name="x" /></button>
             <BookingForm onClose={() => setO(false)} />
           </div>
