@@ -38,7 +38,7 @@ export default function Hero() {
     </div>
     <div ref={photo} className={styles.photoPanel}><img src="/images/doctor.png" alt="Dr. Susheel Tyagi, consultant physician" width={396} height={505} fetchPriority="high" /></div>
     <div className={styles.messages}>
-     <p ref={bio} className={styles.bio}>Dr. Susheel Tyagi is an experienced Internal Medicine specialist and consultant physician, with over 16 years of clinical experience and experience caring for thousands of patients.</p>
+     <p ref={bio} className={styles.bio}>Dr. Susheel Tyagi is an experienced Internal Medicine specialist and consultant physician, with over 16 years of clinical experience and caring & managing thousands of patients.</p>
      <p ref={location} className={styles.location}>Offering Consultation at Indirapuram, Ghaziabad</p>
     </div>
    </div>
