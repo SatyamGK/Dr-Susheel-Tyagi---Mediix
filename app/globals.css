@@ -4992,3 +4992,61 @@ body:has(main) main img.logo-on-dark {
     height: 80px !important;
   }
 }
+
+/* Mobile viewport height fix */
+
+html {
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+@media screen and (max-width: 768px) {
+
+  /* Specialities section */
+  #specialities,
+  .specialities-section {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    padding-top: 24px;
+    padding-bottom: 40px;
+    overflow: visible;
+  }
+
+  /* Specialities cards */
+  .specialities-grid,
+  .specialities-list {
+    height: auto !important;
+    min-height: 0 !important;
+    gap: 16px;
+  }
+
+  .speciality-card {
+    height: auto;
+    min-height: 56px;
+    flex-shrink: 0;
+  }
+
+  /* Mobile navigation */
+  .mobile-menu {
+    max-height: 100dvh;
+    overflow-y: auto;
+  }
+
+  /* Floating WhatsApp button */
+  .whatsapp-float,
+  .floating-whatsapp {
+    position: fixed;
+    width: 52px;
+    height: 52px;
+    right: 16px;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    z-index: 1000;
+  }
+}
