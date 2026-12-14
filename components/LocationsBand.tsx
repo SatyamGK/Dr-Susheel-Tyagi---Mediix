@@ -43,7 +43,7 @@ export default function LocationsBand({showMap = true}: {showMap?: boolean}) {
             <a className={styles.book} href="https://www.google.com/maps/search/?api=1&query=Mediix+Clinic+14%2F3+Niti+Khand+2+Indirapuram+Ghaziabad" target="_blank" rel="noopener noreferrer">Get Directions ↗</a>
           </>}
         </div>
-        <div className={styles.footer}><p><strong>Hospital Affiliations:</strong> Also consulting at Yashoda Super Speciality Hospital &amp; Avantika Hospital.</p></div>
+        <div className={styles.footer}><p><strong>Hospital Affiliations:</strong> Also consulting at Yashoda Medicity &amp; Avantika Hospital.</p></div>
       </article>
     </div>
   </BgSection>;
