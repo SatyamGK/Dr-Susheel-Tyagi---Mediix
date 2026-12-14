@@ -4,6 +4,7 @@
 import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { gsap } from "@/lib/animations";
+import ClinicMap from "./ClinicMap";
 
 const CLINIC_ADDRESS =
   "14/3, Niti Khand-2, Indirapuram, Near Swarn Jayanti Park, Ghaziabad - 201014";
@@ -15,32 +16,32 @@ const MAP_QUERY = encodeURIComponent(
 const MAP_URL =
   `https://maps.google.com/maps?q=${MAP_QUERY}&t=&z=16&ie=UTF8&iwloc=&output=embed`;
 
-/* Add your official social media profile URLs here */
+/* Replace these platform homepage URLs with verified official profile URLs. */
 
 const SOCIAL_LINKS = [
   {
     name: "Facebook",
-    url: "",
+    url: "https://www.facebook.com/",
     icon: "facebook",
   },
   {
     name: "Instagram",
-    url: "",
+    url: "https://www.instagram.com/",
     icon: "instagram",
   },
   {
     name: "YouTube",
-    url: "",
+    url: "https://www.youtube.com/",
     icon: "youtube",
   },
   {
     name: "LinkedIn",
-    url: "",
+    url: "https://www.linkedin.com/",
     icon: "linkedin",
   },
   {
     name: "X",
-    url: "",
+    url: "https://x.com/",
     icon: "twitter",
   },
 ];
@@ -158,6 +159,32 @@ export default function Footer() {
       className="mediix-premium-footer"
       aria-label="Website footer"
     >
+      <style jsx>{`
+        .mediix-footer-social-links a.mediix-social-active {
+          position: relative;
+          z-index: 2;
+          pointer-events: auto;
+          cursor: pointer;
+          color: #fff;
+          opacity: 1;
+          min-width: 44px;
+          min-height: 44px;
+          transition: background .2s ease, transform .2s ease;
+        }
+        .mediix-footer-social-links a:focus-visible {
+          outline: 2px solid #5eead4;
+          outline-offset: 3px;
+        }
+        .mediix-social-facebook:hover { background: #1877f2; }
+        .mediix-social-instagram:hover { background: #c13584; }
+        .mediix-social-youtube:hover { background: #e60000; }
+        .mediix-social-linkedin:hover { background: #0a66c2; }
+        .mediix-social-twitter:hover { background: #000; }
+        .mediix-social-active:active { transform: scale(.95); }
+        @media (prefers-reduced-motion: reduce) {
+          .mediix-footer-social-links a.mediix-social-active { transition: none; }
+        }
+      `}</style>
       {/* Logo background watermark */}
 
       <div
@@ -208,7 +235,7 @@ export default function Footer() {
 
           {/* Google Maps */}
 
-          <div className="mediix-footer-map mediix-footer-reveal">
+          {/* <div className="mediix-footer-map mediix-footer-reveal">
             <iframe
               src={MAP_URL}
               title="Mediix Clinic Google Maps location"
@@ -216,7 +243,8 @@ export default function Footer() {
               allowFullScreen
               referrerPolicy="no-referrer-when-downgrade"
             />
-          </div>
+          </div> */}
+          <ClinicMap />
 
           {/* Clinic Address */}
 
@@ -288,29 +316,19 @@ export default function Footer() {
           <h2>Follow Us</h2>
 
           <div className="mediix-footer-social-links">
-            {SOCIAL_LINKS.map((social) =>
-              social.url ? (
-                <a
-                  key={social.name}
-                  href={social.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={social.name}
-                  title={social.name}
-                >
-                  <FooterIcon name={social.icon} />
-                </a>
-              ) : (
-                <span
-                  key={social.name}
-                  className="mediix-social-unconfigured"
-                  title={`${social.name} profile not configured`}
-                  aria-label={`${social.name} unavailable`}
-                >
-                  <FooterIcon name={social.icon} />
-                </span>
-              )
-            )}
+            {SOCIAL_LINKS.map((social) => (
+              <a
+                key={social.name}
+                href={social.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Open ${social.name} in a new tab`}
+                title={social.name}
+                className={`mediix-social-active mediix-social-${social.icon}`}
+              >
+                <FooterIcon name={social.icon} />
+              </a>
+            ))}
           </div>
 
         </div>

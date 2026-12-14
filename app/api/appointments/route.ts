@@ -95,6 +95,7 @@ export async function POST(req: Request) {
     phone: clean(raw.phone, 20),
     email: clean(raw.email, 254).toLowerCase(),
     age: clean(raw.age, 3),
+    gender: clean(raw.gender, 20),
     date: clean(raw.date, 10),
     time: clean(raw.time, 40),
     service: clean(raw.service, 160),
@@ -109,6 +110,8 @@ export async function POST(req: Request) {
     data.name.length < 2 ||
     !/^[0-9+\s()-]{10,18}$/.test(data.phone) ||
     !validEmail(data.email) ||
+    !/^\d{1,3}$/.test(data.age) || Number(data.age)>120 ||
+    !["male","female","other","undisclosed"].includes(data.gender) ||
     !validDate ||
     raw.consent !== "yes"
   ) {
@@ -154,6 +157,7 @@ export async function POST(req: Request) {
         phone: data.phone,
         email: data.email || null,
         age: data.age || null,
+        gender: data.gender,
         preferred_date: data.date,
         preferred_time: data.time || null,
         service: data.service || null,
@@ -164,8 +168,7 @@ export async function POST(req: Request) {
     });
 
     if (!insert.ok) {
-      const detail = await insert.text();
-      console.error("Could not save appointment in Supabase:", insert.status, detail.slice(0, 500));
+      console.error("Could not save appointment in Supabase:", insert.status);
       return NextResponse.json({ ok: false, error: "database_error" }, { status: 502 });
     }
 
@@ -175,6 +178,8 @@ export async function POST(req: Request) {
       "New appointment request",
       `Name: ${data.name}`,
       `Phone: ${data.phone}`,
+      `Age: ${data.age}`,
+      `Gender: ${data.gender}`,
       `Email: ${data.email || "-"}`,
       `Preferred date: ${data.date}`,
       `Preferred time: ${data.time || "-"}`,

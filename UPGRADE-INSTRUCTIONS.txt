@@ -1,0 +1,7 @@
+MEDIIX UPDATE — replacement files
+1. Back up your project. Run supabase/upgrade-age-gender.sql in Supabase SQL Editor before deploying.
+2. Copy folders and next.config.mjs into existing project, replacing matching files. Keep .env.local and public assets.
+3. npm ci; npm run build; npm run start. Test both tabs, seven speciality routes and a consented test booking.
+4. Old speciality slugs redirect to replacement routes. No physical old slug files exist.
+5. Age and gender are required; prefer not to say is available. Existing records are unchanged.
+6. Build not verified: dependencies unavailable in offline environment. Research copy is proposed, confirm with doctor.

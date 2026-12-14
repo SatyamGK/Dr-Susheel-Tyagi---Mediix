@@ -35,3 +35,98 @@
   .card:hover .icon { transform: scale(1.08); }
   .card:hover .arrow { transform: translateX(3px); }
 }
+
+/* =========================================
+   DESKTOP SPECIALITIES VISIBILITY FIX
+========================================= */
+
+@media (min-width: 821px) {
+
+  .stage {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+
+  .grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px !important;
+    width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .row {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+
+  .card {
+    display: flex !important;
+    align-items: center !important;
+    width: 100% !important;
+    min-height: 90px !important;
+    gap: 14px !important;
+    padding: 18px !important;
+
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    pointer-events: auto !important;
+
+    background: #ffffff !important;
+    color: #100340 !important;
+    border: 1px solid #e1deeb !important;
+    border-radius: 16px !important;
+
+    box-sizing: border-box !important;
+    transition: box-shadow 0.3s ease,
+                background-color 0.3s ease;
+  }
+
+  .icon {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-shrink: 0 !important;
+    width: 44px !important;
+    height: 44px !important;
+    background: #100340 !important;
+    color: #ffffff !important;
+    border-radius: 12px !important;
+  }
+
+  .name {
+    flex: 1 !important;
+    font-size: 17px !important;
+    font-weight: 650 !important;
+    color: #100340 !important;
+    white-space: normal !important;
+  }
+
+  .arrow {
+    color: #100340 !important;
+    font-size: 22px !important;
+    flex-shrink: 0 !important;
+  }
+
+  .card:hover {
+    background: #f7f5ff !important;
+    box-shadow: 0 12px 30px rgba(16, 3, 64, 0.12);
+  }
+}
+
+@media (min-width: 821px) and (max-width: 1100px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

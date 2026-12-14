@@ -29,26 +29,26 @@ export default function ResearchPreview() {
     return () => mm.revert();
   }, []);
   return <div ref={root} className={`${styles.root} ${full ? styles.full : styles.preview}`}>
-    <div className={styles.photo} aria-hidden="true" style={{backgroundImage: `linear-gradient(120deg, rgba(10,17,43,.91), rgba(10,17,43,.80)), url('${media.vision.src}')`, backgroundPosition: media.vision.pos || "center"}} />
+    <div className={styles.photo} aria-hidden="true" style={{backgroundImage: `linear-gradient(120deg, rgba(10,17,43,.78), rgba(10,17,43,.65)), url('${media.vision.src}')`, backgroundPosition: media.vision.pos || "center"}} />
     {!full ? <>
     <article className={styles.story}>
-      <span className={styles.label}>01 — THE CHALLENGE</span>
-      <h2>What problem are you solving?</h2>
-      <p>Diabetes care is a lifelong process, yet most patients experience it as a sequence of isolated clinic visits.</p>
-      <p>Between consultations, regular monitoring, scheduled follow-ups, nutrition counselling, lifestyle changes, and patient education often lose momentum.</p>
+      <span className={styles.label}>01 — RESEARCH FOCUS</span>
+      <h2>Advancing chronic disease care</h2>
+      <p>Dr. Susheel Tyagi’s clinical interests include diabetes, metabolic health and continuity of care.</p>
+      <p>Research questions include how patient education, monitoring and follow-up can support better long-term care.</p>
     </article>
     <article className={styles.story}>
       <span className={styles.label}>02 — OUR VISION</span>
-      <h2>What we’re building</h2>
-      <p>Sugar Coat is a multilingual AI platform that makes diabetes care easier to understand, access, and sustain between clinic visits.</p>
-      <ul className={styles.summary}>{features.map(([name]) => <li key={name}>{name}</li>)}</ul>
+      <h2>A more connected future</h2>
+      <p>The vision is to bring evidence-based medicine and responsible digital innovation together. Sugar Coat is a proposed concept for supporting diabetes care between visits.</p>
+      
     </article>
     <Link className={styles.more} href="/research-vision">Explore More <span aria-hidden="true">→</span></Link>
     </> : <>
     <article className={styles.story}>
-      <span className={styles.label}>01 — THE CHALLENGE</span>
+      <span className={styles.label}>01 — RESEARCH FOCUS</span>
       <h2 data-research-reveal>WHAT PROBLEM ARE YOU SOLVING?</h2>
-      <p data-research-reveal>Diabetes care is a lifelong process, yet most patients experience it as a sequence of isolated clinic visits. Between consultations, regular monitoring, scheduled follow-ups, nutrition counselling, lifestyle changes, and patient education often lose momentum. Patients may disengage because of work constraints, financial pressure, digital barriers, caregiver dependence, stigma, or diabetes-related fatigue. These barriers are rarely visible to the care team until a patient returns late—or not at all.</p>
+      <p data-research-reveal>Dr. Susheel Tyagi’s clinical interests include diabetes, metabolic health and continuity of care. Research questions include how patient education, monitoring and follow-up can support better long-term care. Patients may disengage because of work constraints, financial pressure, digital barriers, caregiver dependence, stigma, or diabetes-related fatigue. These barriers are rarely visible to the care team until a patient returns late—or not at all.</p>
       <p data-research-reveal>For diabetologists and care teams, fragmented records and manual calls/messages make it difficult to identify unmet follow-up needs, respond to patient-reported concerns, coordinate dietician support, and deliver timely, personalised encouragement at scale. Generic reminders do not restore motivation or explain why continuity has broken. We seek an assistive, privacy-respecting, multilingual solution that keeps patients engaged between visits, identifies non-clinical barriers and needed human action, and enables coordinated, compassionate care without providing diagnosis, treatment advice, or clinical decision support.</p>
     </article>
     <article className={styles.story}>

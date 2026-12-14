@@ -1,78 +1,25 @@
-.scrollSection {
-  position: relative;
-  height: 260svh;
-  background: #ffffff;
-  color: #111340;
-  isolation: isolate;
-}
-.stickyScene {
-  position: sticky;
-  top: 0;
-  height: 100svh;
-  min-height: 0;
-  overflow: hidden;
-  isolation: isolate;
-  background: linear-gradient(145deg, #ffffff, #edf0f8);
-}
-.background { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
-.topPanel { position: absolute; z-index: 3; top: 0; left: 0; width: 100%; height: 60%; display: grid; place-items: center; padding: clamp(76px, 10vh, 112px) 2.5vw 1rem; text-align: center; }
-.identity, .biography { grid-area: 1 / 1; width: 100%; max-width: 1440px; }
-.identity { position: relative; z-index: 2; }
-.eyebrow { margin: 0 0 1.4rem; font-size: clamp(.56rem, 1vw, .76rem); font-weight: 700; letter-spacing: .22em; color: #8af6e0; }
-.name { margin: 0 0 1.2rem; color: #111340; font-size: clamp(1.7rem, 5.5vw, 5.6rem); font-weight: 800; letter-spacing: -.055em; line-height: 1.1; white-space: nowrap; text-shadow: none; }
-.role { margin: 0 0 1.05rem; font-size: clamp(.9rem, 2.2vw, 2.1rem); line-height: 1.2; font-weight: 650; color: #111340; white-space: nowrap; }
-.credentials { margin: 0; font-size: clamp(.6rem, 1.35vw, 1.18rem); font-weight: 550; line-height: 1.35; white-space: nowrap; color: #343951; }
-.biography { visibility: hidden; opacity: 0; padding: 0 4vw; max-width: 1160px; }
-.biographyLabel { display: block; margin-bottom: 1rem; font-size: clamp(.65rem, 1.2vw, .9rem); letter-spacing: .25em; color: #8af6e0; font-weight: 750; }
-.biography h2 { margin: 0; color: #fff; font-size: clamp(1.2rem, 2.7vw, 2.9rem); line-height: 1.35; font-weight: 650; text-wrap: balance; text-shadow: 0 8px 32px rgba(0,0,0,.55); }
-.photoPanel { position: absolute; left: 0; bottom: 0; width: 100%; height: 40%; z-index: 2; display: flex; justify-content: center; align-items: flex-end; pointer-events: none; }
-.portraitStage { width: 100%; height: 100%; display: flex; align-items: flex-end; justify-content: center; transform-origin: 50% 100%; will-change: transform; }
-.portraitImage { display: block; height: 100%; width: 100%; max-width: none; object-fit: contain; object-position: center bottom; filter: drop-shadow(0 -8px 32px rgba(0,0,0,.25)); }
-.scrollCue { position: absolute; bottom: 1.3rem; right: 2vw; z-index: 4; font-size: .64rem; letter-spacing: .18em; color: #111340; writing-mode: vertical-rl; display: flex; gap: .7rem; align-items: center; }
-.progress { position: absolute; z-index: 5; bottom: 0; left: 0; width: 100%; height: 3px; background: #111340; transform: scaleX(0); transform-origin: left center; }
-.mobileShade { display: none; }
-@media (max-width: 820px) {
-  .scrollSection { height: 245svh; }
-  .topPanel { inset: 0; height: 100%; display: block; padding: 0; pointer-events: none; }
-  .identity { position: absolute; top: 0; left: 0; height: 40%; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: clamp(64px, 10svh, 90px) 10px 8px; }
-  .identity .name { font-size: clamp(24px, 10vw, 52px) !important; font-weight: 800; line-height: 1.1; letter-spacing: -.055em; margin: 0 0 8px; white-space: nowrap; }
-  .identity .role { font-size: clamp(12px, 4.1vw, 22px); line-height: 1.25; color: #111340; letter-spacing: -.35px; margin: 0 0 8px; }
-  .identity .credentials { width: 100%; max-width: 500px; font-size: clamp(12px, 3.5vw, 18px); font-weight: 500; line-height: 1.35; white-space: normal; text-wrap: balance; margin: 0; }
-  .photoPanel { height: 60%; background: #fff; overflow: hidden; border: none; box-shadow: none; }
-  .portraitStage { background: transparent; }
-  .portraitImage { max-width: 100%; max-height: 100%; object-fit: contain !important; object-position: center bottom !important; background: transparent; border: none; border-radius: 0; box-shadow: none; filter: none; }
-  .mobileShade { display: block; position: absolute; inset: 0; z-index: 2; opacity: 0; pointer-events: none; background: transparent; }
-  .biography { position: absolute; bottom: 0; left: 0; height: 40%; width: 100%; box-sizing: border-box; padding: 12px 20px max(20px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; justify-content: center; text-align: center; overflow-y: auto; pointer-events: auto; }
-  .biographyLabel { font-size: 10px; margin-bottom: 8px; }
-  .biography h2 { font-size: clamp(17px, 4.8vw, 24px); line-height: 1.45; font-weight: 650; }
-  .scrollCue { display: none; }
-}
-@media (max-width: 820px) and (max-height: 550px) {
-  .identity { padding-top: 64px; }
-  .identity .name { font-size: clamp(24px, 9vw, 36px) !important; margin-bottom: 4px; }
-  .identity .role { font-size: clamp(11px, 3.8vw, 16px); margin-bottom: 4px; }
-  .identity .credentials { font-size: 11px; line-height: 1.2; }
-  .biography h2 { font-size: 16px; line-height: 1.35; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .scrollSection { height: 100svh; }
-  .biography { display: none; }
-  .portraitStage { will-change: auto; }
-}
+.scrollSection { --hero-header:78px; position:relative; height:340svh; background:#fff; isolation:isolate; }
+.stickyScene { position:sticky; top:0; height:100svh; box-sizing:border-box; padding-top:var(--hero-header); overflow:hidden; background:#fff; }
+.stage { position:relative; height:100%; width:100%; overflow:hidden; }
+.identity { position:absolute; inset:0 0 auto; height:30%; box-sizing:border-box; background:#100340; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:12px 14px; z-index:2; }
+.identity h1,.identity h2,.identity h3 { color:#fff!important; -webkit-text-fill-color:#fff!important; margin:0; text-shadow:none; }
+.identity h1 { font-size:clamp(28px,9.5vw,76px)!important; line-height:1.12; letter-spacing:-.055em; font-weight:800; }
+.identity h2 { font-size:clamp(14px,4vw,26px)!important; line-height:1.25; margin-top:8px; }
+.identity h3 { font-size:clamp(12px,3.4vw,18px)!important; line-height:1.4; margin-top:8px; max-width:800px; font-weight:500; }
+.photoPanel { position:absolute; bottom:0; left:0; width:100%; height:70%; background:#fff; }
+.photoPanel img { display:block; width:100%; height:100%; object-fit:contain!important; object-position:center bottom!important; }
+.messages { position:absolute; inset:auto 0 0; height:40%; display:grid; place-items:center; pointer-events:none; z-index:3; padding:12px 24px 36px; box-sizing:border-box; }
+.messages p { grid-area:1/1; margin:0; text-align:center; max-width:740px; color:#100340!important; -webkit-text-fill-color:#100340!important; text-shadow:0 0 4px #fff,0 0 9px #fff,0 0 15px #fff; font-weight:700; visibility:hidden; opacity:0; transform:translateY(35px); }
+.bio { font-size:clamp(15px,4.3vw,25px); line-height:1.45; }
+.location { font-size:clamp(24px,7vw,48px); line-height:1.2; }
+@media(max-height:520px) { .identity h1{font-size:clamp(23px,7vw,36px)!important;} .identity h2,.identity h3{margin-top:4px;} .messages{height:50%;padding:8px 18px;} .bio{font-size:14px;} }
+@media(prefers-reduced-motion:reduce){ .scrollSection{height:auto;} .stickyScene{position:relative;height:auto;overflow:visible;} .stage{height:auto;overflow:visible;} .identity{position:relative;height:calc((100svh - var(--hero-header)) * .3);} .photoPanel{position:relative;height:calc((100svh - var(--hero-header)) * .7);} .messages{position:relative;height:auto;display:flex;flex-direction:column;gap:16px;padding:24px;} .messages p{visibility:visible;opacity:1;transform:none;} }
+/* Readable scroll-frame typography */
+.messages p { background:radial-gradient(ellipse,#ffffffed 40%,#ffffffb8 70%,transparent 100%); }
+.messages p {text-shadow:none; font-weight:600;}
+.bio {font-size:clamp(19px,5.3vw,27px)!important;line-height:1.35;}
+.location {font-size:clamp(26px,7.5vw,48px)!important;line-height:1.2;}
+@media(max-width:820px){.messages{height:46%;padding:12px 18px 42px;}}
+@media(max-height:520px){.messages{height:55%;padding:8px 16px 20px;}.bio{font-size:16px!important;}}
 
-/* Static medical illustration, no background animation. */
-.medicalPattern { width: 100%; height: 60%; color: #111340; opacity: .075; display: block; }
-.identity .name, .identity .role { color: #111340 !important; }
-.identity .credentials { color: #343951 !important; }
-.biography { background: transparent; border-radius: 0; padding: 18px 24px; }
-.biographyLabel { color: #111340; text-shadow: 0 0 5px #fff, 0 0 12px #fff; }
-.biography h2 { color: #111340 !important; text-shadow: 0 0 3px #fff, 0 0 7px #fff, 0 0 12px #fff; }
-@media (max-width: 820px) {
-  .medicalPattern { height: 40%; }
-  .identity .name { font-size: clamp(24px, 10vw, 54px) !important; }
-  .identity .role { white-space: normal; }
-  .biography { border-radius: 0; padding: 12px 20px max(20px, env(safe-area-inset-bottom)); }
-}
-@media (max-width: 820px) and (max-height: 550px) {
-  .identity .name { font-size: clamp(24px, 8.5vw, 36px) !important; }
-}
+.identity h1 {white-space:nowrap;font-size:clamp(22px,8.4vw,68px)!important;} .identity h2{white-space:nowrap;font-size:clamp(10px,3.55vw,25px)!important;} .identity h3{font-size:clamp(10px,3vw,17px)!important;} .identity{padding:6px 10px;}

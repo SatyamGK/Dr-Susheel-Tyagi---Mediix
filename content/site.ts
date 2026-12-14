@@ -20,13 +20,49 @@ export const site = {
   chips: ["Thousands of patients cared for", "FACP (USA)", "16+ years of clinical experience"],
   slots: ["Afternoon", "Evening"],
   conditions: [
-    { icon: "stethoscope", t: "Internal Medicine", d: "Adult medical consultation for common health concerns and complex medical conditions.", detail: "Internal Medicine focuses on the prevention, diagnosis and non-surgical management of health conditions in adults. It often involves understanding how symptoms, medical history, medicines and different health conditions may relate to one another." },
-    { icon: "activity", t: "Type 1 Diabetes", d: "Individualised support for insulin use, glucose monitoring and day-to-day diabetes management.", detail: "Type 1 diabetes is a condition in which the body produces little or no insulin because the insulin-producing cells in the pancreas are affected. Ongoing care commonly involves clinician-guided insulin management, glucose monitoring, education and regular review of health needs." },
-    { icon: "activity", t: "Type 2 Diabetes", d: "Assessment and ongoing care focused on blood-glucose management and reducing future health risks.", detail: "Type 2 diabetes is a long-term metabolic condition in which the body does not use insulin effectively and blood glucose can become elevated. Care is individualised and may include assessment of health risks, monitoring, lifestyle support and clinician-directed treatment." },
-    { icon: "heart", t: "Hypertension", d: "Evaluation and follow-up for high blood pressure and associated cardiovascular risk factors.", detail: "Hypertension means blood pressure remains higher than the recommended range over time. It often has no obvious symptoms, so appropriate measurement, assessment of associated risks and ongoing follow-up are important parts of care." },
-    { icon: "activity", t: "Obesity", d: "Medical guidance for weight-related health concerns and sustainable lifestyle changes.", detail: "Obesity is a complex, chronic health condition involving excess body fat that may affect health. A medical assessment can consider weight history, related conditions, medicines, lifestyle and individual circumstances when discussing appropriate management options." },
-    { icon: "shield", t: "Metabolic Health", d: "A joined-up approach to metabolic risk factors, prevention and long-term wellbeing.", detail: "Metabolic health describes how the body manages processes such as blood glucose, blood pressure, blood lipids and body weight. Reviewing these factors together can help identify health risks and support informed conversations about prevention and follow-up." },
-  ],
+  {
+    "icon": "stethoscope",
+    "t": "Internal Medicine",
+    "d": "Adult medical assessment and coordinated care.",
+    "detail": "Review persistent symptoms, medical history and multiple conditions together."
+  },
+  {
+    "icon": "drop",
+    "t": "Diabetes",
+    "d": "Individualised diabetes assessment and follow-up.",
+    "detail": "Discuss glucose readings, medicines, monitoring and prevention of complications."
+  },
+  {
+    "icon": "microbe",
+    "t": "Infectious diseases",
+    "d": "Assessment of suspected infections.",
+    "detail": "Discuss fever, symptom duration, exposures and relevant investigations."
+  },
+  {
+    "icon": "scale",
+    "t": "Metabolic Health & Obesity",
+    "d": "Medical assessment of metabolic and weight-related risks.",
+    "detail": "Review weight history, blood glucose, lipids, blood pressure and realistic health goals."
+  },
+  {
+    "icon": "stomach",
+    "t": "Gastroenteritis",
+    "d": "Assessment of vomiting, diarrhoea and digestive symptoms.",
+    "detail": "Review symptom duration, hydration and possible exposures. Severe dehydration or blood in stool requires urgent assessment."
+  },
+  {
+    "icon": "lungs",
+    "t": "Respiratory",
+    "d": "Assessment of cough and breathing-related concerns.",
+    "detail": "Discuss cough, wheezing, triggers and previous respiratory reports. Sudden severe breathing difficulty requires emergency care."
+  },
+  {
+    "icon": "pressure",
+    "t": "Hypertension",
+    "d": "Blood pressure assessment and ongoing monitoring.",
+    "detail": "Review home blood pressure readings, medicines and cardiovascular risk factors."
+  }
+],
   steps: [
     { icon: "calendar", t: "1. Request a visit", d: "Book online or message the clinic on WhatsApp." },
     { icon: "user", t: "2. Share your history", d: "Bring past reports, current medicines and any glucose readings." },

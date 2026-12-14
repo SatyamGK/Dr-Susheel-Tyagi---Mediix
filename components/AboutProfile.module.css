@@ -9,3 +9,5 @@
 .full {max-width:960px; margin-inline:auto; gap:18px;}
 .full h2:not(:first-child) {margin-top:12px;}
 @media(max-width:767px){.preview {min-height:calc(100vh - 72px); min-height:calc(100svh - 72px); padding:14px 18px 24px; gap:10px; justify-content:space-between;} .preview .heading {font-size:clamp(27px,8vw,34px);} .preview h2 {font-size:19px;} .preview p {font-size:clamp(14px,3.94vw,16px); line-height:1.45;} .preview .more {align-self:stretch;} }
+
+.more{align-self:flex-end!important;margin:12px 0 0 auto!important;width:max-content!important;min-height:0!important;padding:6px 0!important;background:transparent!important;border:0!important;box-shadow:none!important;color:inherit!important;text-decoration:underline;text-underline-offset:5px;font-size:14px!important;transition:opacity .2s;} .more:hover{opacity:.75;}

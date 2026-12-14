@@ -1,4 +1,4 @@
-
+ 
 .hero {
   position: relative;
   isolation: isolate;
@@ -23,7 +23,7 @@
     #082631
   );
 
-  border-bottom: 2px solid #111340;
+  border-bottom: 2px solid #100340;
 }
 
 .heading {
@@ -200,3 +200,5 @@
     animation: none;
   }
 }
+
+.hero {background:#100340!important;} .hero .heading {color:#fff!important;-webkit-text-fill-color:#fff!important;}

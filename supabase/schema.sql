@@ -7,6 +7,7 @@ create table if not exists public.appointment_requests (
   phone text not null,
   email text,
   age text,
+  gender text,
   preferred_date date not null,
   preferred_time text,
   service text,

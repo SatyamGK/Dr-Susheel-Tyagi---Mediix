@@ -4,7 +4,7 @@ import { gsap } from "@/lib/animations";
 import styles from "./ClinicalJourney.module.css";
 
 const groups = [
-  { title: "Medical Education", icon: "education", items: ["MBBS from KGMU, Lucknow", "MD (Medicine) from KGMU, Lucknow", "PG Diploma in Clinical Endocrinology and Diabetes, Royal College of Physicians, UK"] },
+  { title: "Medical Education", icon: "education", items: ["MBBS from KGMU, Lucknow", "MD (Medicine) from KGMU, Lucknow", "PGDip Endocrinology & Diabetes from RCP, UK"] },
   { title: "National & International Fellowships", icon: "fellowship", items: ["FICP, FACP, FIACM, FDIAI"] },
   { title: "Awards & Recognition", icon: "award", items: ["EDPA Championship Award"] },
 ];

@@ -8,6 +8,12 @@ const securityHeaders = [
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  async redirects() {
+    return [
+      ...["type-1-diabetes", "type-2-diabetes"].map(slug => ({source: `/specialities/${slug}`, destination: "/specialities/diabetes", permanent: true})),
+      ...["obesity", "metabolic-health"].map(slug => ({source: `/specialities/${slug}`, destination: "/specialities/metabolic-health-obesity", permanent: true})),
+    ];
+  },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },

@@ -18,6 +18,9 @@ export default function BookingForm({ onClose }: { onClose?: () => void }) {
   const [errs, setErrs] = useState<Errs>({});
   const [done, setDone] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [gender, setGender] = useState("");
+  const [genderOpen, setGenderOpen] = useState(false);
+  const genderOptions = [["male", "Male"], ["female", "Female"], ["other", "Other"], ["undisclosed", "Prefer not to say"]];
   const today = new Date().toLocaleDateString("en-CA"); // local YYYY-MM-DD (not UTC)
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -25,6 +28,8 @@ export default function BookingForm({ onClose }: { onClose?: () => void }) {
     const er: Errs = {};
     if ((d.name || "").trim().length < 2) er.name = "Enter the patient's full name.";
     if (!/^[0-9+\s-]{10,15}$/.test(d.phone || "")) er.phone = "Enter a valid phone number.";
+    if (!/^\d{1,3}$/.test(d.age || "") || Number(d.age)>120) er.age = "Enter an age from 0 to 120.";
+    if (!["male","female","other","undisclosed"].includes(d.gender)) er.gender = "Select gender.";
     if (d.email && !/^\S+@\S+\.\S+$/.test(d.email)) er.email = "Enter a valid email address.";
     if (!d.date) er.date = "Choose a preferred date.";
     if (!d.consent) er.consent = "Please agree so we can contact you.";
@@ -75,7 +80,7 @@ export default function BookingForm({ onClose }: { onClose?: () => void }) {
     <strong>Sun:</strong> 12:00 PM – 2:00 PM
   </small>
 </div>
-          <div className="bk-quick-actions"><a className="btn ghost dark" href={`tel:${site.phone}`}><Icon name="phone" size={16}/> Call clinic</a><a className="btn ghost dark" href={`https://wa.me/${site.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent("Hello, I would like to enquire about an appointment with Dr. Susheel Tyagi.")}`} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" size={16}/> WhatsApp</a></div>
+          <div className="bk-quick-actions"><a className="btn ghost dark booking-call" href={`tel:${site.phone}`}><Icon name="phone" size={16}/> Call clinic</a><a className="btn ghost dark booking-wa" href={`https://wa.me/${site.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent("Hello, I would like to enquire about an appointment with Dr. Susheel Tyagi.")}`} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" size={16}/> WhatsApp</a></div>
         </div>
       </aside>
       <div className="bk-main">
@@ -96,6 +101,16 @@ export default function BookingForm({ onClose }: { onClose?: () => void }) {
             <div className="two">
               <Field id="name" label="Full Name *" icon="user" error={errs.name}><input id="name" name="name" autoComplete="name" placeholder="Patient Name" /></Field>
               <Field id="phone" label="Phone *" icon="phone" error={errs.phone}><input id="phone" name="phone" inputMode="tel" autoComplete="tel" placeholder="Phone Number" /></Field>
+            </div>
+            <div className="two">
+              <Field id="age" label="Age (years) *" icon="user" error={errs.age}><input id="age" name="age" type="number" min="0" max="120" step="1" required placeholder="Years" /></Field>
+              <div className="fld gender-field">
+                <label htmlFor="gender-toggle">Gender *</label>
+                <input type="hidden" name="gender" value={gender} />
+                <button id="gender-toggle" type="button" className="gender-toggle" aria-expanded={genderOpen} aria-controls="gender-options" aria-invalid={!!errs.gender} onClick={() => setGenderOpen(v => !v)} onKeyDown={e => { if(e.key === "Escape") setGenderOpen(false); }}><Icon name="user" size={18}/><span>{genderOptions.find(([v]) => v === gender)?.[1] || "Select gender"}</span><span aria-hidden="true">⌄</span></button>
+                {genderOpen && <div id="gender-options" className="gender-options" role="group" aria-label="Gender options">{genderOptions.map(([value,label]) => <button key={value} type="button" aria-pressed={gender === value} onClick={() => {setGender(value);setGenderOpen(false);document.getElementById("gender-toggle")?.focus();}}>{label}{gender === value && <span aria-hidden="true">✓</span>}</button>)}</div>}
+                {errs.gender && <span className="err" role="alert">{errs.gender}</span>}
+              </div>
             </div>
             {/* <div className="two">
               <Field id="age" label="Age" icon="user"><input id="age" name="age" inputMode="numeric" placeholder="Years" /></Field>

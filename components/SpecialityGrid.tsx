@@ -22,7 +22,8 @@ export default function SpecialityGrid() {
     const observer = new ResizeObserver(fit);
     if (header) observer.observe(header);
     const mm = gsap.matchMedia();
-    mm.add("(prefers-reduced-motion: no-preference)", () => {
+    // mm.add("(prefers-reduced-motion: no-preference)", () => {
+    mm.add("(max-width: 820px) and (prefers-reduced-motion: no-preference)", () => {
       const cards = Array.from(stage.querySelectorAll<HTMLElement>("[data-speciality-card]")).filter(card => card.getClientRects().length > 0);
       const entrance = (i: number) => ({ xPercent: i % 2 ? 105 : -105, y: 18, opacity: 0, scale: 0.94, rotation: i % 2 ? 3 : -3 });
       const settled = { xPercent: 0, y: 0, opacity: 1, scale: 1, rotation: 0, ease: "power3.out" };

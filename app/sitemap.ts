@@ -7,7 +7,6 @@ const pages = [
   "/specialities",
   "/career-milestones",
   "/research-vision",
-  "/publications-research",
   "/testimonials",
   "/contact",
   "/book",

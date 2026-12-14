@@ -5,6 +5,7 @@ import { site } from "@/content/site";
 import { BookButton } from "@/components/Booking";
 
 const slugify = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+export const dynamicParams = false;
 export function generateStaticParams() {
   return site.conditions.map((condition) => ({ slug: slugify(condition.t) }));
 }

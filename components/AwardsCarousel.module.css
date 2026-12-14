@@ -211,3 +211,7 @@
   .imageCard { position: absolute; inset: 0; }
   .image { object-fit: contain; object-position: center; }
 }
+
+.slide{height:clamp(240px,45svh,420px)!important;min-height:0!important;} .imageCard{width:100%;height:100%;} .image{width:100%;height:100%;object-fit:contain!important;}
+
+.slide{width:clamp(280px,48vw,620px)!important;height:clamp(240px,40vw,420px)!important;} .imageCard{position:relative;width:100%;height:100%;overflow:hidden;background:#fff!important;} .image{display:block;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover!important;object-position:center 30%;} @media(max-width:820px){.slide{width:92%!important;height:clamp(240px,45svh,420px)!important;}}
