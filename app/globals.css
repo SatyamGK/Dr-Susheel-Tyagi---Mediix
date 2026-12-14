@@ -4893,3 +4893,102 @@ nav a.active {
 .contact-map-frame > iframe, .footer-map-frame > iframe, .consultation-map-card > iframe, .mediix-footer-map > iframe, iframe[title="Mediix Clinic location on Google Maps"] { display:block!important; width:100%!important; max-width:none!important; min-width:0!important; padding:0!important; margin:0!important; border:0!important; box-sizing:border-box!important; transform:none!important; scale:none!important; zoom:1!important; aspect-ratio:auto!important; }
 .contact-map-frame > iframe, .footer-map-frame > iframe, .consultation-map-card > iframe, .mediix-footer-map > iframe { position:absolute!important; inset:0!important; height:100%!important; min-height:100%!important; max-height:none!important; }
 iframe[title="Mediix Clinic location on Google Maps"] { height:180px!important; min-height:180px!important; max-height:180px!important; flex:0 0 180px!important; }
+/* =========================================
+   GLOBAL LOGO VISIBILITY FIX
+========================================= */
+
+/* Header logo */
+
+header.hdr a[href="/"] img,
+header.hdr.small a[href="/"] img {
+  width: 64px !important;
+  height: 64px !important;
+  object-fit: contain !important;
+  filter: brightness(0) invert(1) !important;
+  opacity: 1 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  display: block !important;
+}
+
+/* Footer logo */
+
+footer img[src*="logo"],
+footer img[src*="brand"] {
+  width: 100px !important;
+  height: 100px !important;
+  object-fit: contain !important;
+  filter: brightness(0) invert(1) !important;
+  opacity: 1 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Footer background logo / watermark */
+
+.mediix-footer-watermark {
+  opacity: 0.15 !important;
+  filter: brightness(0) invert(1) !important;
+  pointer-events: none !important;
+}
+
+/* Booking form and appointment modal logo */
+
+.booking-logo img,
+.booking-brand img,
+.booking-intro img[src*="logo"],
+.booking-modal img[src*="logo"],
+[role="dialog"] img[src*="logo"],
+body:has(main) main img.logo-on-dark {
+  width: 100px !important;
+  height: 100px !important;
+  object-fit: contain !important;
+  filter: brightness(0) invert(1) !important;
+  opacity: 1 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Reusable logo classes */
+
+.logo-on-dark {
+  filter: brightness(0) invert(1) !important;
+  opacity: 1 !important;
+  background: transparent !important;
+  object-fit: contain !important;
+}
+
+.logo-on-light {
+  filter: none !important;
+  opacity: 1 !important;
+  background: transparent !important;
+  object-fit: contain !important;
+}
+
+/* Mobile responsive logo */
+
+@media (max-width: 820px) {
+  header.hdr a[href="/"] img,
+  header.hdr.small a[href="/"] img {
+    width: 56px !important;
+    height: 56px !important;
+  }
+
+  footer img[src*="logo"],
+  footer img[src*="brand"] {
+    width: 85px !important;
+    height: 85px !important;
+  }
+
+  .booking-logo img,
+  .booking-brand img,
+  .booking-intro img[src*="logo"],
+  .booking-modal img[src*="logo"],
+  [role="dialog"] img[src*="logo"] {
+    width: 80px !important;
+    height: 80px !important;
+  }
+}
